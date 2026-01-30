@@ -1,0 +1,226 @@
+:root {
+    --bg-color: #f8f9fa;
+    --container-bg: #ffffff;
+    --text-main: #2d3436;
+    --accent: #6c5ce7;
+    --border: #dfe6e9;
+    --shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f0f0f;
+    --container-bg: #1a1a1a;
+    --text-main: #f5f5f5;
+    --border: #333;
+    --shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Centering the entire app */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* Horizontal center */
+    align-items: center;     /* Vertical center */
+    min-height: 100vh;       /* Full screen height */
+    background-color: var(--bg-color);
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--text-main);
+    transition: background 0.4s ease;
+}
+
+/* The Card Container */
+.container {
+    width: 100%;
+    max-width: 400px; /* Limits width so it stays clean */
+    background: var(--container-bg);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+/* Input Styling */
+.input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.filter-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: all 0.2s;
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* Logic for hiding tasks */
+.hidden {
+    display: none !important;
+}
+
+input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+input:focus {
+    border-color: var(--accent);
+}
+
+#addBtn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+#addBtn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Task List Items */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: var(--bg-color);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    animation: slideUp 0.4s ease forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.delete-btn {
+    background: #ff767520;
+    color: #ff7675;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.delete-btn:hover {
+    background: #ff7675;
+    color: white;
+}
+
+/* Dark Mode Switch Styling */
+.mode-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -10px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+/* Styling for the Category Dropdown */
+select {
+    padding: 10px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--container-bg);
+    color: var(--text-main);
+    outline: none;
+    cursor: pointer;
+}
+
+/* The Category Badge inside the list item */
+.badge {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-left: 10px;
+    text-transform: uppercase;
+}
+
+/* Specific colors for categories */
+.badge-personal { background: #e1f5fe; color: #0288d1; }
+.badge-work { background: #ffebee; color: #d32f2f; }
+.badge-urgent { background: #fffde7; color: #fbc02d; }
+
+/* Adjusting the Li to fit the badge next to text */
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px; width: 16px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before { transform: translateX(18px); }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="mode-toggle">
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+
+        <h2>Task Manager</h2>
+
+       <div class="input-group">
+    <input type="text" id="taskInput" placeholder="New task...">
+    
+    <select id="categorySelect">
+        <option value="Personal">🔵 Personal</option>
+        <option value="Work">🔴 Work</option>
+        <option value="Urgent">🟡 Urgent</option>
+    </select>
+
+    <button id="addBtn">Add</button>
+</div>
+
+<div class="filter-group">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn active" data-filter="personal">Personal</button>
+    <button class="filter-btn" data-filter="work">Work</button>
+    <button class="filter-btn" data-filter="urgent">Urgent</button>
+</div>
+
+        <ul id="taskList">
+            </ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
